@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sifuu X Icon</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_icons">আইকন</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="add_icon_cd">নতুন অ্যাপ আইকন যোগ করুন</string>
+    <string name="preview_badge">লাইভ প্রিভিউ</string>
+    <string name="preview_subtitle">ডার্ক লিকুইড গ্লাস প্রিভিউ</string>
+    <string name="pick_app_title">অ্যাপ সিলেক্ট করুন</string>
+    <string name="pick_app_hint">গ্যালারি থেকে লোগো দেওয়ার জন্য ফোনের যেকোনো অ্যাপ বাছাই করুন</string>
+    <string name="search_apps_hint">অ্যাপ বা প্যাকেজ খুঁজুন…</string>
+    <string name="search_icons_hint">আইকন খুঁজুন…</string>
+    <string name="customize_icon_title">কাস্টম আইকন প্রিভিউ</string>
+    <string name="save_icon">সেভ করুন</string>
+    <string name="replace_icon">পরিবর্তন</string>
+    <string name="delete_icon">মুছে ফেলুন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="no_apps_found">কোনো অ্যাপ পাওয়া যায়নি</string>
+    <string name="no_icons_found">কোনো আইকন পাওয়া যায়নি</string>
+    <string name="custom_saved">কাস্টম আইকন সেভ হয়েছে</string>
+    <string name="custom_deleted">কাস্টম আইকন মুছে ফেলা হয়েছে</string>
+    <string name="gallery_error">ছবি লোড করা যায়নি</string>
+</resources>
