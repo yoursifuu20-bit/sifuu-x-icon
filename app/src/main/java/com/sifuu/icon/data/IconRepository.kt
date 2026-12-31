@@ -1,13 +1,25 @@
 package com.sifuu.icon.data
 
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.RadialGradient
+import android.graphics.Rect
+import android.graphics.RectF
+import android.graphics.Shader
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import android.media.MediaScannerConnection
 import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Calculate
@@ -102,7 +114,7 @@ class IconRepository(private val context: Context) {
         val safePkg = packageName.replace(Regex("[^a-zA-Z0-9._-]"), "_")
         val file = File(iconsDir, "${safePkg}_${System.currentTimeMillis()}.png")
 
-        val resized = scaleBitmapToSquareMax(sourceBitmap, 256)
+        val resized = scaleBitmapToSquareMax(sourceBitmap, 512)
         FileOutputStream(file).use { out ->
             resized.compress(Bitmap.CompressFormat.PNG, 95, out)
         }
@@ -232,6 +244,212 @@ class IconRepository(private val context: Context) {
         runCatching {
             BitmapFactory.decodeFile(path)?.asImageBitmap()
         }.getOrNull()
+    }
+
+    suspend fun saveRenderedIconToGallery(
+        sourceBitmap: Bitmap,
+        name: String,
+        shapeOption: IconShapeOption,
+        frameStyle: IconFrameStyle,
+        scale: Float
+    ): String? = withContext(Dispatchers.IO) {
+        runCatching {
+            val rendered = renderStyledIconBitmap(
+                source = sourceBitmap,
+                shapeOption = shapeOption,
+                frameStyle = frameStyle,
+                imageScale = scale,
+                sizePx = 512
+            )
+            val safeName = name
+                .lowercase()
+                .replace(Regex("[^a-z0-9_-]+"), "_")
+                .trim('_')
+                .ifBlank { "icon" }
+            val fileName = "SifuuXIcon_${safeName}_${System.currentTimeMillis()}.png"
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val values = ContentValues().apply {
+                    put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
+                    put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                    put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/SifuuXIcon")
+                    put(MediaStore.Images.Media.IS_PENDING, 1)
+                }
+                val resolver = context.contentResolver
+                val uri = resolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                    ?: return@runCatching null
+                resolver.openOutputStream(uri)?.use { out ->
+                    if (!rendered.compress(Bitmap.CompressFormat.PNG, 100, out)) {
+                        resolver.delete(uri, null, null)
+                        return@runCatching null
+                    }
+                } ?: run {
+                    resolver.delete(uri, null, null)
+                    return@runCatching null
+                }
+                values.clear()
+                values.put(MediaStore.Images.Media.IS_PENDING, 0)
+                resolver.update(uri, values, null, null)
+                "Pictures/SifuuXIcon/$fileName"
+            } else {
+                @Suppress("DEPRECATION")
+                val dir = File(
+                    Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES),
+                    "SifuuXIcon"
+                ).apply { mkdirs() }
+                val outFile = File(dir, fileName)
+                FileOutputStream(outFile).use { out ->
+                    rendered.compress(Bitmap.CompressFormat.PNG, 100, out)
+                }
+                MediaScannerConnection.scanFile(
+                    context,
+                    arrayOf(outFile.absolutePath),
+                    arrayOf("image/png"),
+                    null
+                )
+                "Pictures/SifuuXIcon/$fileName"
+            }
+        }.getOrNull()
+    }
+
+    suspend fun saveEntryToGallery(
+        entry: CustomIconEntry,
+        shapeOption: IconShapeOption
+    ): String? = withContext(Dispatchers.IO) {
+        val raw = BitmapFactory.decodeFile(entry.imagePath) ?: return@withContext null
+        saveRenderedIconToGallery(
+            sourceBitmap = raw,
+            name = entry.displayLabel.ifBlank { entry.appName },
+            shapeOption = shapeOption,
+            frameStyle = entry.frameStyle,
+            scale = entry.scale
+        )
+    }
+
+    private fun renderStyledIconBitmap(
+        source: Bitmap,
+        shapeOption: IconShapeOption,
+        frameStyle: IconFrameStyle,
+        imageScale: Float,
+        sizePx: Int
+    ): Bitmap {
+        val output = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(output)
+        val s = sizePx.toFloat()
+        val rect = RectF(0f, 0f, s, s)
+
+        val clipPath = Path().apply {
+            when (shapeOption) {
+                IconShapeOption.SQUIRCLE -> addRoundRect(rect, s * 0.28f, s * 0.28f, Path.Direction.CW)
+                IconShapeOption.ROUNDED -> addRoundRect(rect, s * 0.18f, s * 0.18f, Path.Direction.CW)
+                IconShapeOption.CIRCLE -> addCircle(s / 2f, s / 2f, s / 2f, Path.Direction.CW)
+            }
+        }
+
+        val saveCount = canvas.save()
+        canvas.clipPath(clipPath)
+
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+
+        // Draw frame background
+        when (frameStyle) {
+            IconFrameStyle.DARK_GLASS -> {
+                paint.shader = LinearGradient(
+                    0f, 0f, s, s,
+                    intArrayOf(0xFF232C3F.toInt(), 0xFF0E131D.toInt()),
+                    null,
+                    Shader.TileMode.CLAMP
+                )
+                canvas.drawRect(rect, paint)
+
+                // Soft prism radial sheen inside dark glass tile
+                paint.shader = RadialGradient(
+                    s * 0.28f, s * 0.20f, s * 0.72f,
+                    intArrayOf(0x3838BDF8, 0x0038BDF8),
+                    null,
+                    Shader.TileMode.CLAMP
+                )
+                canvas.drawRect(rect, paint)
+
+                paint.shader = RadialGradient(
+                    s * 0.80f, s * 0.82f, s * 0.65f,
+                    intArrayOf(0x2EA78BFA, 0x00A78BFA),
+                    null,
+                    Shader.TileMode.CLAMP
+                )
+                canvas.drawRect(rect, paint)
+                paint.shader = null
+            }
+
+            IconFrameStyle.SOFT -> {
+                paint.shader = LinearGradient(
+                    0f, 0f, s, s,
+                    intArrayOf(0x38FFFFFF, 0x14FFFFFF),
+                    null,
+                    Shader.TileMode.CLAMP
+                )
+                canvas.drawRect(rect, paint)
+                paint.shader = null
+            }
+
+            IconFrameStyle.ORIGINAL -> {
+                // Transparent outside the cropped image
+            }
+        }
+
+        // Draw logo image
+        if (frameStyle == IconFrameStyle.ORIGINAL) {
+            val srcSize = min(source.width, source.height)
+            val left = (source.width - srcSize) / 2
+            val top = (source.height - srcSize) / 2
+            val srcRect = Rect(left, top, left + srcSize, top + srcSize)
+            canvas.drawBitmap(source, srcRect, rect, paint)
+        } else {
+            val innerArea = s * 0.76f * imageScale.coerceIn(0.55f, 1.20f)
+            val ratio = min(innerArea / source.width.toFloat(), innerArea / source.height.toFloat())
+            val drawW = source.width * ratio
+            val drawH = source.height * ratio
+            val dx = (s - drawW) / 2f
+            val dy = (s - drawH) / 2f
+            val dstRect = RectF(dx, dy, dx + drawW, dy + drawH)
+
+            val logoSave = canvas.save()
+            val logoCorner = min(drawW, drawH) * 0.16f
+            val logoClip = Path().apply {
+                addRoundRect(dstRect, logoCorner, logoCorner, Path.Direction.CW)
+            }
+            canvas.clipPath(logoClip)
+            canvas.drawBitmap(source, null, dstRect, paint)
+            canvas.restoreToCount(logoSave)
+        }
+
+        // Subtle glass specular rim border
+        if (frameStyle != IconFrameStyle.ORIGINAL) {
+            val strokeWidth = s * 0.014f
+            val half = strokeWidth / 2f
+            val borderRect = RectF(half, half, s - half, s - half)
+            val borderPath = Path().apply {
+                when (shapeOption) {
+                    IconShapeOption.SQUIRCLE -> addRoundRect(borderRect, s * 0.28f - half, s * 0.28f - half, Path.Direction.CW)
+                    IconShapeOption.ROUNDED -> addRoundRect(borderRect, s * 0.18f - half, s * 0.18f - half, Path.Direction.CW)
+                    IconShapeOption.CIRCLE -> addCircle(s / 2f, s / 2f, s / 2f - half, Path.Direction.CW)
+                }
+            }
+            val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                this.strokeWidth = strokeWidth
+                shader = LinearGradient(
+                    0f, 0f, s, s,
+                    intArrayOf(0x70FFFFFF, 0x4538BDF8, 0x18FFFFFF),
+                    null,
+                    Shader.TileMode.CLAMP
+                )
+            }
+            canvas.drawPath(borderPath, borderPaint)
+        }
+
+        canvas.restoreToCount(saveCount)
+        return output
     }
 
     private fun drawableToBitmap(drawable: Drawable, sizePx: Int): Bitmap {

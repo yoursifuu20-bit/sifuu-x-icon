@@ -200,6 +200,19 @@ private fun SifuuXIconApp(
                     settings = settings,
                     customIconCount = customIcons.size,
                     onUpdateSettings = onUpdateSettings,
+                    onSaveAllToGallery = {
+                        scope.launch {
+                            var saved = 0
+                            customIcons.forEach { entry ->
+                                val result = repository.saveEntryToGallery(entry, settings.iconShape)
+                                if (result != null) saved++
+                            }
+                            snackbarHostState.showSnackbar(
+                                if (saved > 0) "Saved $saved PNG(s) to Pictures/SifuuXIcon/"
+                                else "Could not save PNGs to gallery"
+                            )
+                        }
+                    },
                     onExportJson = {
                         scope.launch {
                             val json = repository.exportJson(customIcons)
@@ -275,7 +288,7 @@ private fun SifuuXIconApp(
                 pendingBitmap = null
                 pendingApp = null
             },
-            onSave = { displayLabel, frameStyle, scale ->
+            onSave = { displayLabel, frameStyle, scale, saveToGallery ->
                 scope.launch {
                     val updated = repository.saveCustomIcon(
                         packageName = appToEdit.packageName,
@@ -291,9 +304,23 @@ private fun SifuuXIconApp(
                             customBitmaps[entry.packageName] = savedBmp
                         }
                     }
+                    val galleryPath = if (saveToGallery) {
+                        repository.saveRenderedIconToGallery(
+                            sourceBitmap = bitmapToEdit,
+                            name = displayLabel.ifBlank { appToEdit.label },
+                            shapeOption = settings.iconShape,
+                            frameStyle = frameStyle,
+                            scale = scale
+                        )
+                    } else null
                     pendingBitmap = null
                     pendingApp = null
-                    snackbarHostState.showSnackbar("Saved custom icon for ${appToEdit.label}")
+                    val message = when {
+                        saveToGallery && galleryPath != null -> "Saved to Pictures/SifuuXIcon/ · Long press app → Edit → Icon → Photos"
+                        saveToGallery -> "Saved in app (gallery export failed)"
+                        else -> "Saved custom icon for ${appToEdit.label}"
+                    }
+                    snackbarHostState.showSnackbar(message)
                 }
             }
         )
@@ -335,6 +362,27 @@ private fun SifuuXIconApp(
                         overflow = TextOverflow.Ellipsis
                     )
                     Spacer(Modifier.height(18.dp))
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                val savedPath = repository.saveEntryToGallery(entry, settings.iconShape)
+                                selectedCustomDetail = null
+                                snackbarHostState.showSnackbar(
+                                    if (savedPath != null) "Saved to Pictures/SifuuXIcon/"
+                                    else "Could not save PNG to gallery"
+                                )
+                            }
+                        },
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = glass.accentCyan,
+                            contentColor = Color(0xFF04101C)
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Save PNG to Gallery", fontWeight = FontWeight.SemiBold)
+                    }
+                    Spacer(Modifier.height(6.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -352,7 +400,7 @@ private fun SifuuXIconApp(
                         ) {
                             Text("Delete", color = Color(0xFFF87171), fontWeight = FontWeight.SemiBold)
                         }
-                        Button(
+                        TextButton(
                             onClick = {
                                 selectedCustomDetail = null
                                 scope.launch {
@@ -367,14 +415,9 @@ private fun SifuuXIconApp(
                                     )
                                 }
                             },
-                            shape = RoundedCornerShape(16.dp),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = glass.accentCyan,
-                                contentColor = Color(0xFF04101C)
-                            ),
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("Replace", fontWeight = FontWeight.SemiBold)
+                            Text("Replace", color = glass.accentCyan, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

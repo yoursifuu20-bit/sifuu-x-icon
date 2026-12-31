@@ -24,6 +24,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -55,13 +57,14 @@ fun CustomIconEditorDialog(
     initialShape: IconShapeOption,
     initialFrameStyle: IconFrameStyle,
     onDismiss: () -> Unit,
-    onSave: (displayLabel: String, frameStyle: IconFrameStyle, scale: Float) -> Unit
+    onSave: (displayLabel: String, frameStyle: IconFrameStyle, scale: Float, saveToGallery: Boolean) -> Unit
 ) {
     val glass = LocalGlassPalette.current
     val previewBitmap = remember(pickedBitmap) { pickedBitmap.asImageBitmap() }
     var displayLabel by remember(app.packageName) { mutableStateOf(app.label) }
     var frameStyle by remember { mutableStateOf(initialFrameStyle) }
     var scale by remember { mutableFloatStateOf(0.92f) }
+    var saveToGallery by remember { mutableStateOf(true) }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -215,6 +218,36 @@ fun CustomIconEditorDialog(
                     )
                 }
 
+                Spacer(Modifier.height(10.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Save PNG to Gallery",
+                            color = glass.textPrimary,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Text(
+                            text = "Pictures/SifuuXIcon/ (512×512 PNG)",
+                            color = glass.textSecondary,
+                            fontSize = 11.sp
+                        )
+                    }
+                    Switch(
+                        checked = saveToGallery,
+                        onCheckedChange = { saveToGallery = it },
+                        colors = SwitchDefaults.colors(
+                            checkedThumbColor = Color(0xFF04101C),
+                            checkedTrackColor = glass.accentCyan
+                        )
+                    )
+                }
+
                 Spacer(Modifier.height(14.dp))
 
                 Row(
@@ -226,14 +259,14 @@ fun CustomIconEditorDialog(
                     }
                     Spacer(Modifier.width(8.dp))
                     Button(
-                        onClick = { onSave(displayLabel.trim(), frameStyle, scale) },
+                        onClick = { onSave(displayLabel.trim(), frameStyle, scale, saveToGallery) },
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = glass.accentCyan,
                             contentColor = Color(0xFF04101C)
                         )
                     ) {
-                        Text("Save Icon", fontWeight = FontWeight.SemiBold)
+                        Text(if (saveToGallery) "Save & Export" else "Save Icon", fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

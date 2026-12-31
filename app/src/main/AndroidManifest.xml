@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Needed only on Android 7-9 to save rendered PNGs into Pictures/SifuuXIcon/ -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
     <!-- Needed on Android 11+ to list all launchable installed apps in the + picker -->
     <queries>
         <intent>

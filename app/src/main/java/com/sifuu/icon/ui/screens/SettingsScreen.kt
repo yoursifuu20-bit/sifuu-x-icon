@@ -15,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -47,6 +48,7 @@ fun SettingsScreen(
     settings: AppUiSettings,
     customIconCount: Int,
     onUpdateSettings: (AppUiSettings) -> Unit,
+    onSaveAllToGallery: () -> Unit,
     onExportJson: () -> Unit,
     onClearCustomIcons: () -> Unit,
     modifier: Modifier = Modifier
@@ -176,6 +178,34 @@ fun SettingsScreen(
                     fontSize = 13.sp,
                     fontWeight = FontWeight.SemiBold
                 )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(enabled = customIconCount > 0, onClick = onSaveAllToGallery)
+                        .padding(vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        Icons.Rounded.Download,
+                        contentDescription = null,
+                        tint = if (customIconCount > 0) glass.accentCyan else glass.textSecondary.copy(alpha = 0.4f)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text(
+                            "Save All PNGs to Gallery",
+                            color = if (customIconCount > 0) glass.textPrimary else glass.textSecondary.copy(alpha = 0.5f),
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Text(
+                            "Exports 512×512 PNGs to Pictures/SifuuXIcon/",
+                            color = glass.textSecondary,
+                            fontSize = 12.sp
+                        )
+                    }
+                }
 
                 Row(
                     modifier = Modifier
