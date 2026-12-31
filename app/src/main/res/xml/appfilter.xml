@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <iconback img="iconback" />
+    <iconmask img="ic_mask" />
+    <scale factor="0.74" />
+
+    <item component=":BROWSER" drawable="sifuu_browser" />
+    <item component=":CALCULATOR" drawable="sifuu_calculator" />
+    <item component=":CALENDAR" drawable="sifuu_calendar" />
+    <item component=":CAMERA" drawable="sifuu_camera" />
+    <item component=":CLOCK" drawable="sifuu_clock" />
+    <item component=":EMAIL" drawable="sifuu_mail" />
+    <item component=":GALLERY" drawable="sifuu_gallery" />
+    <item component=":PHONE" drawable="sifuu_phone" />
+    <item component=":SMS" drawable="sifuu_messages" />
+
+    <item component="ComponentInfo{com.sifuu.icon/com.sifuu.icon.MainActivity}" drawable="sifuu_brand" />
+
+    <item component="ComponentInfo{com.oplus.camera/com.oplus.camera.Camera}" drawable="sifuu_camera" />
+    <item component="ComponentInfo{com.oppo.camera/com.oppo.camera.Camera}" drawable="sifuu_camera" />
+    <item component="ComponentInfo{com.oneplus.camera/com.oneplus.camera.OPCameraActivity}" drawable="sifuu_camera" />
+    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraLauncher}" drawable="sifuu_camera" />
+    <item component="ComponentInfo{com.android.camera/com.android.camera.Camera}" drawable="sifuu_camera" />
+    <item component="ComponentInfo{com.android.camera2/com.android.camera.CameraLauncher}" drawable="sifuu_camera" />
+    <item component="ComponentInfo{com.sec.android.app.camera/com.sec.android.app.camera.Camera}" drawable="sifuu_camera" />
+
+    <item component="ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}" drawable="sifuu_phone" />
+    <item component="ComponentInfo{com.android.dialer/com.android.dialer.main.impl.MainActivity}" drawable="sifuu_phone" />
+    <item component="ComponentInfo{com.oplus.dialer/com.oplus.dialer.DialtactsActivity}" drawable="sifuu_phone" />
+    <item component="ComponentInfo{com.android.contacts/com.android.contacts.activities.DialtactsActivity}" drawable="sifuu_phone" />
+    <item component="ComponentInfo{com.samsung.android.dialer/com.samsung.android.dialer.DialtactsActivity}" drawable="sifuu_phone" />
+
+    <item component="ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}" drawable="sifuu_messages" />
+    <item component="ComponentInfo{com.android.mms/com.android.mms.ui.ConversationList}" drawable="sifuu_messages" />
+    <item component="ComponentInfo{com.samsung.android.messaging/com.android.mms.ui.ConversationComposer}" drawable="sifuu_messages" />
+    <item component="ComponentInfo{com.oplus.mms/com.oplus.mms.ui.ConversationList}" drawable="sifuu_messages" />
+
+    <item component="ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}" drawable="sifuu_browser" />
+    <item component="ComponentInfo{com.heytap.browser/com.android.browser.BrowserActivity}" drawable="sifuu_browser" />
+    <item component="ComponentInfo{com.coloros.browser/com.android.browser.BrowserActivity}" drawable="sifuu_browser" />
+    <item component="ComponentInfo{com.sec.android.app.sbrowser/com.sec.android.app.sbrowser.SBrowserMainActivity}" drawable="sifuu_browser" />
+    <item component="ComponentInfo{org.mozilla.firefox/org.mozilla.firefox.App}" drawable="sifuu_browser" />
+    <item component="ComponentInfo{com.brave.browser/com.google.android.apps.chrome.Main}" drawable="sifuu_browser" />
+
+    <item component="ComponentInfo{com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity}" drawable="sifuu_music" />
+    <item component="ComponentInfo{com.spotify.music/com.spotify.music.MainActivity}" drawable="sifuu_music" />
+    <item component="ComponentInfo{com.heytap.music/com.oppo.music.MainListActivity}" drawable="sifuu_music" />
+    <item component="ComponentInfo{com.coloros.music/com.oppo.music.MainListActivity}" drawable="sifuu_music" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.sec.android.app.music.common.activity.MusicMainActivity}" drawable="sifuu_music" />
+
+    <item component="ComponentInfo{com.coloros.gallery3d/com.coloros.gallery3d.app.MainActivity}" drawable="sifuu_gallery" />
+    <item component="ComponentInfo{com.oneplus.gallery/com.oneplus.gallery.OPGalleryActivity}" drawable="sifuu_gallery" />
+    <item component="ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}" drawable="sifuu_gallery" />
+    <item component="ComponentInfo{com.sec.android.gallery3d/com.samsung.android.gallery.app.activity.GalleryActivity}" drawable="sifuu_gallery" />
+    <item component="ComponentInfo{com.miui.gallery/com.miui.gallery.activity.HomePageActivity}" drawable="sifuu_gallery" />
+
+    <item component="ComponentInfo{com.coloros.alarmclock/com.coloros.alarmclock.AlarmClock}" drawable="sifuu_clock" />
+    <item component="ComponentInfo{com.oneplus.deskclock/com.oneplus.deskclock.DeskClock}" drawable="sifuu_clock" />
+    <item component="ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}" drawable="sifuu_clock" />
+    <item component="ComponentInfo{com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage}" drawable="sifuu_clock" />
+
+    <item component="ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}" drawable="sifuu_calendar" />
+    <item component="ComponentInfo{com.oplus.calendar/com.android.calendar.AllInOneActivity}" drawable="sifuu_calendar" />
+    <item component="ComponentInfo{com.coloros.calendar/com.android.calendar.AllInOneActivity}" drawable="sifuu_calendar" />
+    <item component="ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity}" drawable="sifuu_calendar" />
+
+    <item component="ComponentInfo{com.android.settings/com.android.settings.Settings}" drawable="sifuu_settings" />
+
+    <item component="ComponentInfo{com.coloros.calculator/com.android.calculator2.Calculator}" drawable="sifuu_calculator" />
+    <item component="ComponentInfo{com.oneplus.calculator/com.oneplus.calculator.Calculator}" drawable="sifuu_calculator" />
+    <item component="ComponentInfo{com.google.android.calculator/com.android.calculator2.Calculator}" drawable="sifuu_calculator" />
+    <item component="ComponentInfo{com.sec.android.app.popupcalculator/com.sec.android.app.popupcalculator.Calculator}" drawable="sifuu_calculator" />
+
+    <item component="ComponentInfo{com.coloros.filemanager/com.coloros.filemanager.Main}" drawable="sifuu_files" />
+    <item component="ComponentInfo{com.oneplus.filemanager/com.oneplus.filemanager.HomePageActivity}" drawable="sifuu_files" />
+    <item component="ComponentInfo{com.google.android.apps.nbu.files/com.google.android.apps.nbu.files.home.HomeActivity}" drawable="sifuu_files" />
+    <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.external.ui.MainActivity}" drawable="sifuu_files" />
+
+    <item component="ComponentInfo{com.coloros.note/com.nearme.note.main.MainActivity}" drawable="sifuu_notes" />
+    <item component="ComponentInfo{com.oneplus.note/com.oneplus.note.ui.MainActivity}" drawable="sifuu_notes" />
+    <item component="ComponentInfo{com.google.android.keep/com.google.android.keep.activities.BrowseActivity}" drawable="sifuu_notes" />
+    <item component="ComponentInfo{com.samsung.android.app.notes/com.samsung.android.app.notes.memolist.MemoListActivity}" drawable="sifuu_notes" />
+
+    <item component="ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}" drawable="sifuu_mail" />
+    <item component="ComponentInfo{com.microsoft.office.outlook/com.microsoft.office.outlook.MainActivity}" drawable="sifuu_mail" />
+
+    <item component="ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}" drawable="sifuu_maps" />
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Theme version="1">
+    <Label value="Sifuu X Icon" />
+    <Wallpaper image="sifuu_brand" />
+    <LockScreenWallpaper image="sifuu_brand" />
+    <ThemePreview image="sifuu_brand" />
+    <ThemePreviewWork image="sifuu_brand" />
+    <ThemePreviewMenu image="sifuu_brand" />
+    <DockMenuAppIcon selector="sifuu_brand" />
+
+    <AppIcon name="com.sifuu.icon/com.sifuu.icon.MainActivity" image="sifuu_brand" />
+    <AppIcon name="com.oplus.camera/com.oplus.camera.Camera" image="sifuu_camera" />
+    <AppIcon name="com.oppo.camera/com.oppo.camera.Camera" image="sifuu_camera" />
+    <AppIcon name="com.oneplus.camera/com.oneplus.camera.OPCameraActivity" image="sifuu_camera" />
+    <AppIcon name="com.google.android.GoogleCamera/com.android.camera.CameraLauncher" image="sifuu_camera" />
+    <AppIcon name="com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity" image="sifuu_phone" />
+    <AppIcon name="com.oplus.dialer/com.oplus.dialer.DialtactsActivity" image="sifuu_phone" />
+    <AppIcon name="com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity" image="sifuu_messages" />
+    <AppIcon name="com.android.chrome/com.google.android.apps.chrome.Main" image="sifuu_browser" />
+    <AppIcon name="com.spotify.music/com.spotify.music.MainActivity" image="sifuu_music" />
+    <AppIcon name="com.coloros.gallery3d/com.coloros.gallery3d.app.MainActivity" image="sifuu_gallery" />
+    <AppIcon name="com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity" image="sifuu_gallery" />
+    <AppIcon name="com.coloros.alarmclock/com.coloros.alarmclock.AlarmClock" image="sifuu_clock" />
+    <AppIcon name="com.google.android.deskclock/com.android.deskclock.DeskClock" image="sifuu_clock" />
+    <AppIcon name="com.google.android.calendar/com.android.calendar.AllInOneActivity" image="sifuu_calendar" />
+    <AppIcon name="com.android.settings/com.android.settings.Settings" image="sifuu_settings" />
+    <AppIcon name="com.coloros.calculator/com.android.calculator2.Calculator" image="sifuu_calculator" />
+    <AppIcon name="com.google.android.calculator/com.android.calculator2.Calculator" image="sifuu_calculator" />
+    <AppIcon name="com.coloros.filemanager/com.coloros.filemanager.Main" image="sifuu_files" />
+    <AppIcon name="com.google.android.apps.nbu.files/com.google.android.apps.nbu.files.home.HomeActivity" image="sifuu_files" />
+    <AppIcon name="com.coloros.note/com.nearme.note.main.MainActivity" image="sifuu_notes" />
+    <AppIcon name="com.google.android.keep/com.google.android.keep.activities.BrowseActivity" image="sifuu_notes" />
+    <AppIcon name="com.google.android.gm/com.google.android.gm.ConversationListActivityGmail" image="sifuu_mail" />
+    <AppIcon name="com.google.android.apps.maps/com.google.android.maps.MapsActivity" image="sifuu_maps" />
+</Theme>

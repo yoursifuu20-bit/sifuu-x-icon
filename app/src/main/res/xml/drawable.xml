@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <version>1</version>
+    <category title="Sifuu X Dark Glass" />
+    <item drawable="sifuu_brand" />
+    <item drawable="sifuu_camera" />
+    <item drawable="sifuu_phone" />
+    <item drawable="sifuu_messages" />
+    <item drawable="sifuu_browser" />
+    <item drawable="sifuu_music" />
+    <item drawable="sifuu_gallery" />
+    <item drawable="sifuu_clock" />
+    <item drawable="sifuu_calendar" />
+    <item drawable="sifuu_settings" />
+    <item drawable="sifuu_calculator" />
+    <item drawable="sifuu_files" />
+    <item drawable="sifuu_notes" />
+    <item drawable="sifuu_mail" />
+    <item drawable="sifuu_maps" />
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<themeInfo>
+    <packageName>com.sifuu.icon</packageName>
+    <versionName>1.0.0</versionName>
+    <versionCode>1</versionCode>
+    <themeName>Sifuu X Icon</themeName>
+    <themePointColor>#38bdf8</themePointColor>
+    <themePreview img1="sifuu_brand" />
+    <preview img1="sifuu_brand" />
+</themeInfo>
